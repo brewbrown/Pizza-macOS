@@ -1,0 +1,10 @@
+#!/bin/sh
+# SPDX-License-Identifier: MPL-2.0
+set -eu
+cd "$(dirname "$0")/.."
+mkdir -p .build/cache .build/modules .build/config .build/security
+export CLANG_MODULE_CACHE_PATH="$PWD/.build/modules"
+export SWIFTPM_MODULECACHE_OVERRIDE="$PWD/.build/modules"
+subcommand="$1"
+shift
+exec xcrun swift "$subcommand" --cache-path "$PWD/.build/cache" --config-path "$PWD/.build/config" --security-path "$PWD/.build/security" "$@"

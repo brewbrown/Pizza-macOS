@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: MPL-2.0
+name: Pizza checks
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: English and Korean tests
+    # SwiftPM uses simulated inputs and can run without an Apple Silicon host.
+    runs-on: macos-26-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Run XCTest in English and Korean
+        run: Scripts/test-languages.sh
+
+  builds:
+    name: App builds and helper simulations
+    # Both images run the native arm64 helpers. Switch images on a retry.
+    runs-on: ${{ github.run_attempt == 1 && 'xcode-27' || 'macos-26' }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Build both apps and simulate helper operations
+        run: Scripts/test-builds.sh
