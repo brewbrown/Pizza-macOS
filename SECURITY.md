@@ -9,9 +9,9 @@ Reports are welcome for the 0.9.38 development source on `main`, including the a
 
 ## How to contact the maintainer
 
-1. Open [Security advisories](https://github.com/brewbrown/Pizza-macOS/security/advisories). If **Report a vulnerability** is available, use that private form.
-2. If the button is missing, ask for a private channel in [Issues](https://github.com/brewbrown/Pizza-macOS/issues) using only the subject **Private security contact requested**. Do not include technical details, files or personal contact information. If Issues is unavailable, use an existing private channel with the maintainer who granted access.
-3. Wait for a confirmed private channel before sending details. An issue or pull request can become public, even if the repository is private today.
+Sign in to GitHub and [report a vulnerability privately](https://github.com/brewbrown/Pizza-macOS/security/advisories/new). You can also open [Security advisories](https://github.com/brewbrown/Pizza-macOS/security/advisories) and select **Report a vulnerability**.
+
+Issues and pull requests are public. If the private form is unavailable, open a blank [issue](https://github.com/brewbrown/Pizza-macOS/issues/new/choose) with only the title **Private security contact requested**. Wait for a private channel before sharing details. Keep files, technical details and contact information out of the public thread.
 
 ## What to share privately
 

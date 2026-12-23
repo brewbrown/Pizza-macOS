@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: MPL-2.0
+name: Feature request · 기능 제안
+description: Suggest an improvement to Pizza. 개선할 기능을 제안해 주세요.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Write in English or Korean. [Report security issues privately](https://github.com/brewbrown/Pizza-macOS/security/advisories/new).
+
+        **공개 이슈입니다.** 한국어나 영어로 작성하세요. [보안 문제는 비공개로 신고하세요](https://github.com/brewbrown/Pizza-macOS/security/advisories/new).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do? · 어떤 작업을 하려고 하나요?
+      description: Describe a use case with simulated data. 모의 데이터로 사용 상황을 설명해 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested behavior · 원하는 동작
+      description: Mention the affected build if relevant. 특정 빌드에 해당하면 알려 주세요.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy · 개인정보 확인
+      options:
+        - label: I excluded personal data, raw logs, CSVs and approval files. 개인정보, 원본 로그, CSV, 승인 파일을 제외했습니다.
+          required: true

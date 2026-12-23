@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MPL-2.0
+# Keep blank issues available for the contact-only fallback in SECURITY.md.
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability privately · 비공개 보안 신고
+    url: https://github.com/brewbrown/Pizza-macOS/security/advisories/new
+    about: Send sensitive reports directly to the maintainer. 보안 문제는 공개 이슈에 올리지 마세요.

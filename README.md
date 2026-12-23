@@ -122,7 +122,7 @@ Changes take effect at the next launch. Pizza does not restart itself. Keep a ru
 | Top Up Once · 1회 완충 | Request a full charge or end it early. Restore an active low limit to 80% first. |
 | Details · 상세 보기 | Compare power, battery level and temperature at the same time by hovering over a graph. Check limit registration and recovery on the left. |
 | History · 기록 | Review daily summaries, export CSV or delete saved data. Viewing a graph does not enable recording. Turning recording off leaves existing history available. |
-| Settings · 설정 | Change the language, theme, login behavior, battery alerts and full-charge timeout. Inspect diagnostics and helper status. |
+| Settings · 설정 | Both builds offer language, appearance, battery alerts, a full-charge timeout, diagnostics and limit status. Only the **native app** offers Open Pizza at login, Charge helper management and removal of the legacy 50% reapply helper. |
 
 Click the slice in the menu bar to open the popover. Drag its title to move it. A yellow slice signals a warning. Hover over it to read the reason. On the charts, solid blue is adapter input and dashed orange is Mac power use. Equal readings overlap. Green shows battery level, purple shows battery power and solid orange shows estimated temperature. Gaps indicate missing samples.
 
@@ -158,6 +158,8 @@ The app checks about every five seconds while visible, every 30 seconds during c
 The native and comparison bundle IDs are `local.pizza.battery.native` and `local.pizza.battery.preview`. Both use `Pizza.app/Contents/MacOS/PizzaMenu`. User history and locks live in `~/Library/Application Support/Pizza`. Administrator session files live in `/private/var/db/local.pizza.session`. The helper service is `local.pizza.control`.
 
 ## Reporting issues and contributing
+
+Use the [public issue forms](https://github.com/brewbrown/Pizza-macOS/issues/new/choose) for bugs and feature requests in English or Korean. [Report security issues privately](https://github.com/brewbrown/Pizza-macOS/security/advisories/new).
 
 For ordinary bugs, include the app and OS versions, build type, steps, expected result and actual result. Use simulated data. Keep personal logs, CSV files, serial numbers, account names, paths and approval files private. You do not need to reproduce a charging change on hardware. See [Contributing](CONTRIBUTING.md) and the [security reporting policy](SECURITY.md).
 

@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: MPL-2.0
+name: Bug report · 오류 신고
+description: Describe unexpected behavior in Pizza. 예상과 다른 동작을 알려 주세요.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Write in English or Korean. [Report security issues privately](https://github.com/brewbrown/Pizza-macOS/security/advisories/new).
+        Use simulated data. Do not change a charge limit, install a helper or interrupt a session to reproduce a bug.
+
+        **공개 이슈입니다.** 한국어나 영어로 작성하세요. [보안 문제는 비공개로 신고하세요](https://github.com/brewbrown/Pizza-macOS/security/advisories/new).
+        모의 데이터를 사용하세요. 재현을 위해 충전 한도를 바꾸거나 도우미를 설치하거나 시험을 중단하지 마세요.
+  - type: input
+    id: versions
+    attributes:
+      label: Pizza version or commit and macOS version · Pizza 버전 또는 커밋과 macOS 버전
+      placeholder: Pizza 0.9.38, macOS 26.4
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: Build · 빌드 종류
+      options:
+        - Native · 네이티브
+        - Shortcuts · 단축어 비교용
+        - Developer tools or tests · 개발 도구 또는 테스트
+        - Other or unknown · 기타 또는 모름
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps or circumstances · 재현 단계 또는 발생 상황
+      description: Describe what you already observed. 이미 관찰한 상황만 설명해도 됩니다.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual results · 예상 결과와 실제 결과
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy · 개인정보 확인
+      options:
+        - label: I excluded personal data, raw logs, CSVs and approval files. 개인정보, 원본 로그, CSV, 승인 파일을 제외했습니다.
+          required: true

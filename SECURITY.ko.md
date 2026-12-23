@@ -9,9 +9,9 @@
 
 ## 관리자에게 연락하는 방법
 
-1. [GitHub 보안 권고 페이지](https://github.com/brewbrown/Pizza-macOS/security/advisories)에 **Report a vulnerability** 버튼이 있으면 해당 비공개 양식을 사용하세요.
-2. 버튼이 없으면 [Issues](https://github.com/brewbrown/Pizza-macOS/issues)에 **Private security contact requested**라는 제목만 남겨 비공개 연락 방법을 요청하세요. 기술적 세부 내용, 파일, 개인 연락처는 올리지 마세요. 이슈를 사용할 수 없다면 접근 권한을 준 관리자와 이미 사용 중인 비공개 연락 수단을 이용하세요.
-3. 비공개 연락 경로가 확인된 뒤 세부 내용을 보내세요. 현재 비공개인 저장소도 나중에 이슈나 풀 리퀘스트가 공개될 수 있습니다.
+GitHub에 로그인한 뒤 [비공개 보안 신고 양식](https://github.com/brewbrown/Pizza-macOS/security/advisories/new)을 이용하세요. [보안 권고 페이지](https://github.com/brewbrown/Pizza-macOS/security/advisories)에서 **Report a vulnerability**를 선택해도 됩니다.
+
+이슈와 풀 리퀘스트는 공개됩니다. 비공개 양식을 사용할 수 없으면 [이슈 선택 화면](https://github.com/brewbrown/Pizza-macOS/issues/new/choose)에서 빈 이슈를 열고 **Private security contact requested**라는 제목만 적어 주세요. 비공개 연락 경로가 확인될 때까지 기다리세요. 공개 글에는 파일, 기술적 세부 정보, 연락처를 올리지 마세요.
 
 ## 비공개로 전달할 내용
 
