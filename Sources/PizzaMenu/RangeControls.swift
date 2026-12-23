@@ -97,6 +97,13 @@ struct LimitCard:View {
                 .foregroundStyle(active ? (scheme == .dark ? Color.cyan : Color.blue) : Color.secondary)
         }.frame(maxWidth:.infinity)
     }
+    private var lowRangeLabel:String {
+        #if PIZZA_NATIVE
+        return "Pizza"
+        #else
+        return tr("미리보기")
+        #endif
+    }
     private var track:some View {
         GeometryReader { geo in
             let w=geo.size.width
@@ -133,20 +140,24 @@ struct LimitCard:View {
                      commit(LimitScale.selection(at:drag.location.x,width:w,managed:m.managedTarget != nil))
                  })
                 HStack(spacing:8) {
-                    zone("Pizza  50–75%",active:n<80).frame(width:max(0,cut-4))
+                    zone(lowRangeLabel + "  50–75%",active:n<80).frame(width:max(0,cut-4))
                     zone("macOS  80–100%",active:n>=80)
                 }
             }
         }.frame(height:58)
         .opacity(locked ? 0.67:1).disabled(locked)
         .accessibilityElement(children:.ignore).accessibilityLabel(tr("충전 한도"))
-        .accessibilityValue("\(n)%, \(n<80 ? "Pizza" : "macOS")")
+        .accessibilityValue("\(n)%, \(n<80 ? lowRangeLabel : "macOS")")
         .accessibilityAdjustableAction { direction in
             let next=n+(direction == .increment ? 5:-5)
             if LimitPlan.choices.contains(next), m.managedTarget==nil || next<=80 { commit(next) }
         }
         .onDisappear { if draft != nil { draft=nil; m.draggingLimit=false } }
+        #if PIZZA_NATIVE
         .help(m.managedTarget != nil ? tr("80%로 복원한 후 85~100%를 선택할 수 있습니다.") : tr("5% 단위로 조절합니다. 50~75%는 놓으면 적용을 요청하며 전원 연결 중에도 방전될 수 있습니다."))
+        #else
+        .help(tr("단축어로는 80~100%만 5% 단위로 적용할 수 있습니다. 50~75%는 미리보기 전용입니다."))
+        #endif
     }
 
     var body:some View {

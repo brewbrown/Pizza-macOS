@@ -112,14 +112,24 @@ struct BatteryActions:View {
                    disabled:full ? m.waiting || !m.connected || m.runningConflict != nil : !m.canTopUp || m.armedLimit) {
                 m.perform(full ? .endFull : .beginFull)
             }.help(full ? tr("직전 한도로 복귀") : tr("80% 미만은 먼저 80%로 복원하세요. 일반 한도에서 최대 \(m.topHours)시간 동안 100% 충전을 허용합니다."))
-            action(m.armedLimit ? tr("예약 취소"):tr("방전"),"arrow.down.to.line",
+            #if PIZZA_NATIVE
+            let targetAction = m.armedLimit ? tr("예약 취소") : tr("방전")
+            #else
+            let targetAction = tr("미리보기")
+            #endif
+            action(targetAction,"arrow.down.to.line",
                    disabled:!m.armedLimit && (m.rangeLocked || full || choices.isEmpty)) {
                 if m.armedLimit { m.armedLimit=false; m.syncLimitSelection(discard:true); m.controlNote="" }
                 else { discharge=true }
             }.popover(isPresented:$discharge) {
                 VStack(alignment:.leading,spacing:10) {
+                    #if PIZZA_NATIVE
                     Text(m.live.sample?.externalConnected==true ? tr("방전 목표") : tr("전원 연결 후 방전 예약")).font(.headline)
                     Text(tr("현재 잔량보다 낮은 목표를 선택하세요. 어댑터를 연결한 상태에서도 방전될 수 있습니다.")).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
+                    #else
+                    Text(tr("목표 미리보기")).font(.headline)
+                    Text(tr("현재 잔량보다 낮은 목표를 선택하세요. 선택한 값만 저장되며 충전 한도는 바뀌지 않고 방전도 시작되지 않습니다.")).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
+                    #endif
                     HStack {
                         ForEach(choices,id:\.self) { level in
                             Button("\(level)%") {
