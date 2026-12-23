@@ -5,6 +5,10 @@
 
 ## 0.9.38 — Unreleased
 
+- Clarified in the History view and deletion flow that separate diagnostic logging continues when battery history is turned off or deleted. Diagnostic logs have no automatic expiry.
+- Documented how to build all three native helper packages locally and when to use each one. Fixed percentage ranges in the Korean README.
+- Expanded Git ignore rules for local records, diagnostics and helper update approvals (`client.active` and `client.pending`).
+- Explained the XCTest summaries in the quick start. The quick test and offline probe examples now remove their temporary files on exit.
 - Documented build differences, toolchains and local records. Added `pizza-probe` help, an offline example and automated checks for both apps and their helpers.
 - Added English and Korean menus, settings, charts, accessibility labels, alerts and recovery messages. The app follows macOS by default and falls back to English.
 - Shortened warnings, uncertain charging states, retention details and compatibility notices for compact views. Tooltips and accessibility labels retain the full messages. Clarified limit and power labels and standardized current units.

@@ -51,6 +51,9 @@ __pycache__/
 *.ips
 *.crash
 *.sysdiagnose
+# Local helper update approvals can also appear in copied test data.
+client.active
+client.pending
 *.json
 *.json5
 *.jsonl

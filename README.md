@@ -20,11 +20,19 @@ Development build 50 · Helper protocol 48 · **English and Korean interface and
 
 ## Quick start
 
-Start with the tests. On a Mac with Swift 6 and Xcode with the macOS 26 SDK or later, open Terminal in the folder containing `Package.swift` and run the following command. It does not install the app or helper.
+Use a Mac with Swift 6 and Xcode with the macOS 26 SDK or later. Open Terminal in the folder containing `Package.swift` and run the entire block. It removes the temporary build directory on exit and installs neither the app nor the helper.
 
 ```sh
-swift test --scratch-path "$(mktemp -d)/swiftpm"
+(
+  set -e
+  work="$(mktemp -d "${TMPDIR:-/tmp}/pizza-test.XXXXXXXX")"
+  trap 'rm -rf -- "$work"' EXIT
+  export TMPDIR="$work"
+  swift test --scratch-path "$work/swiftpm"
+)
 ```
+
+**Reading the results** — Version 0.9.38 runs 332 tests with XCTest. Depending on the toolchain, you may see one total or separate summaries for the core (302) and menu (30). Check for `0 failures` in each XCTest summary and a successful command exit. A separate Swift Testing summary may end with `0 tests` because this project uses XCTest.
 
 The app distinguishes the target you chose from the limit macOS reports. A registered limit alone does not prove that the battery will stay at that level. See [Apple’s guide to charging limits](https://support.apple.com/en-us/102338) for the system settings. Pizza does not predict battery lifespan.
 
@@ -78,15 +86,20 @@ The script creates three unsigned packages beside the app. It does not install o
 
 ## Developer tool and offline example
 
-`pizza-probe` never changes the charge limit. This example reads a single simulated sample, so the result is `inconclusive`. It needs no battery or Shortcuts access.
+`pizza-probe` never changes the charge limit. This example reads a single simulated sample, so the result is `inconclusive`. It needs no battery or Shortcuts access. Run the entire block to clean up the temporary build and sample file on exit.
 
 ```sh
-work="$(mktemp -d)"
-swift build --product pizza-probe --scratch-path "$work/build"
-probe="$(swift build --show-bin-path --scratch-path "$work/build")/pizza-probe"
-"$probe" --help
-printf '%s\n' '{"date":"2025-01-01T00:00:00Z","percent":55,"onAC":true,"charging":false}' > "$work/sample.jsonl"
-"$probe" --assess "$work/sample.jsonl" --target 55
+(
+  set -e
+  work="$(mktemp -d "${TMPDIR:-/tmp}/pizza-probe.XXXXXXXX")"
+  trap 'rm -rf -- "$work"' EXIT
+  export TMPDIR="$work"
+  swift build --product pizza-probe --scratch-path "$work/build"
+  probe="$(swift build --show-bin-path --scratch-path "$work/build")/pizza-probe"
+  "$probe" --help
+  printf '%s\n' '{"date":"2025-01-01T00:00:00Z","percent":55,"onAC":true,"charging":false}' > "$work/sample.jsonl"
+  "$probe" --assess "$work/sample.jsonl" --target 55
+)
 ```
 
 `--assess` expects sample JSONL. If you omit the target, it uses the stored target or 60% if absent. The 40% and 45% values support historical analysis only. The assessment skips the first ten minutes and evaluates the next hour. Use `--no-switching-confirmed` only with independent evidence of uninterrupted adapter use. With no arguments the probe prints one live reading. `--check-shortcuts` checks configured shortcuts. Keep real captures private.

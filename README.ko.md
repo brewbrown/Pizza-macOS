@@ -28,11 +28,19 @@
 | 선택한 충전 한도가 실제로 적용됐나요? | 선택한 목표와 시스템에서 읽은 값을 구분해 표시합니다. 한도가 등록돼도 그 잔량이 유지된다는 보장은 없습니다. |
 | 지난주와 오늘의 상태가 달라졌나요? | 기록을 켜면 일별 요약과 온도·전력 그래프를 보고 CSV로 내보낼 수 있습니다. |
 
-**처음에는 설치 없이 테스트부터 실행하세요.** 소스를 내려받아 압축을 풀고 터미널에서 `Package.swift`가 있는 폴더로 이동합니다. Swift 6과 macOS 26 이상 SDK를 포함한 Xcode가 설치된 Mac에서 다음 명령으로 테스트할 수 있습니다.
+**처음에는 설치 없이 테스트부터 실행하세요.** 소스를 내려받아 압축을 풀고 터미널에서 `Package.swift`가 있는 폴더로 이동합니다. Swift 6과 macOS 26 이상 SDK를 포함한 Xcode가 설치된 Mac에서 아래 블록 전체를 실행하세요. 테스트가 끝나면 임시 빌드 폴더를 자동으로 지웁니다.
 
 ```sh
-swift test --scratch-path "$(mktemp -d)/swiftpm"
+(
+  set -e
+  work="$(mktemp -d "${TMPDIR:-/tmp}/pizza-test.XXXXXXXX")"
+  trap 'rm -rf -- "$work"' EXIT
+  export TMPDIR="$work"
+  swift test --scratch-path "$work/swiftpm"
+)
 ```
+
+**테스트 결과 읽기** — 0.9.38은 XCTest로 총 332개를 실행합니다. 도구에 따라 한 번에 표시되거나 코어 302개와 메뉴 30개로 나뉩니다. 각 XCTest 요약에서 `0 failures`를 확인하세요. 마지막에 Swift Testing이 별도로 표시하는 `0 tests`는 그 프레임워크에 등록된 테스트가 없다는 뜻입니다. 앞선 XCTest 결과와 명령의 종료 상태를 함께 확인하세요.
 
 테스트는 앱이나 관리자 도우미를 설치하지 않습니다. macOS의 기본 충전 한도 범위는 [Apple의 충전 한도 안내](https://support.apple.com/ko-kr/102338)에서 확인할 수 있습니다. 이 프로젝트는 특정 목표가 배터리 수명을 얼마나 늘리는지 예측하지 않습니다.
 
@@ -88,15 +96,20 @@ Scripts/package-control.sh .build/0.9.38/native
 
 ## 개발 도구와 모의 분석
 
-`pizza-probe`는 충전 설정을 바꾸지 않습니다. 다음 예제는 가상 데이터 한 줄만 읽으며 결과는 관측 시간 부족으로 `inconclusive`입니다. 실제 배터리나 단축어에 접근하지 않습니다.
+`pizza-probe`는 충전 설정을 바꾸지 않습니다. 다음 예제는 가상 데이터 한 줄만 읽으며 결과는 관측 시간 부족으로 `inconclusive`입니다. 실제 배터리나 단축어에 접근하지 않습니다. 블록 전체를 실행하면 종료 시 임시 빌드와 예제 파일을 지웁니다.
 
 ```sh
-work="$(mktemp -d)"
-swift build --product pizza-probe --scratch-path "$work/build"
-probe="$(swift build --show-bin-path --scratch-path "$work/build")/pizza-probe"
-"$probe" --help
-printf '%s\n' '{"date":"2025-01-01T00:00:00Z","percent":55,"onAC":true,"charging":false}' > "$work/sample.jsonl"
-"$probe" --assess "$work/sample.jsonl" --target 55
+(
+  set -e
+  work="$(mktemp -d "${TMPDIR:-/tmp}/pizza-probe.XXXXXXXX")"
+  trap 'rm -rf -- "$work"' EXIT
+  export TMPDIR="$work"
+  swift build --product pizza-probe --scratch-path "$work/build"
+  probe="$(swift build --show-bin-path --scratch-path "$work/build")/pizza-probe"
+  "$probe" --help
+  printf '%s\n' '{"date":"2025-01-01T00:00:00Z","percent":55,"onAC":true,"charging":false}' > "$work/sample.jsonl"
+  "$probe" --assess "$work/sample.jsonl" --target 55
+)
 ```
 
 `--assess`는 측정 JSONL을 분석합니다. 목표를 생략하면 파일의 목표를 쓰고, 파일에도 없으면 60%를 사용합니다. 40%와 45%는 과거 자료 분석용입니다. 관측 시작 후 10분을 제외하고 다음 60분을 평가합니다. 전원 전환이 없었음을 별도로 확인한 경우에만 `--no-switching-confirmed`를 사용하세요. 인자 없이 실행하면 실제 측정값 한 건을 출력합니다. `--check-shortcuts`는 구성된 단축어를 확인합니다. 실측 파일은 공개하지 마세요.
