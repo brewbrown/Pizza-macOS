@@ -681,7 +681,7 @@ import PizzaCore
                 try await log.clear()
                 history = .empty
                 timeline = PowerTimeline()
-                historyMessage = tr("기록을 삭제하고 수집을 중지했습니다.")
+                historyMessage = tr("배터리 기록 삭제 및 중지 · 진단 로그는 계속 저장됩니다.")
             } catch { historyMessage = tr("기록 삭제를 완료하지 못했습니다.") }
         }
     }

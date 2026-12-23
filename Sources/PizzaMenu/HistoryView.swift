@@ -23,6 +23,8 @@ struct HistoryView: View {
             Text(m.recording ? tr("기록 중"):tr("기록 꺼짐")).foregroundStyle(.secondary)
             Toggle(tr("배터리 기록"),isOn:Binding(get:{m.recording},set:{m.setRecording($0)}))
                 .labelsHidden().toggleStyle(.switch).disabled(m.historyBusy)
+                .help(PanelNotice.diagnostics.summary)
+                .accessibilityHint(PanelNotice.diagnostics.summary)
             Spacer()
             PeriodChoice(window:$interval).frame(width:248)
         }.padding(.horizontal,6)
@@ -126,8 +128,14 @@ struct HistoryView: View {
         }.padding(22).frame(width:540)
     }
     var body:some View {
-        VStack(spacing:12) {
-            header.frame(height:29)
+        VStack(spacing:6) {
+            VStack(alignment:.leading,spacing:3) {
+                header.frame(height:29)
+                Text(PanelNotice.diagnostics.summary).font(.callout).foregroundStyle(.secondary)
+                    .fixedSize(horizontal:false,vertical:true).padding(.horizontal,6)
+                    .help(PanelNotice.diagnostics.detail)
+                    .accessibilityHint(PanelNotice.diagnostics.detail)
+            }
             graph.frame(minHeight:148,maxHeight:.infinity)
             lastDay
             table(Array(m.history.days.suffix(2).reversed()))

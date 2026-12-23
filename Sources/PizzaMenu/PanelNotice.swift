@@ -25,6 +25,9 @@ struct PanelNotice: Sendable {
         }
     }
 
+    static let diagnostics = PanelNotice(tr("진단 로그는 측정 시각, 배터리 잔량, 온도, 전류, 충전 상태 등을 이 Mac에 별도로 저장합니다."),
+                                         summary: tr("배터리 기록을 끄거나 삭제해도 진단 로그는 계속 저장되며 자동으로 삭제되지 않습니다."))
+
     static let retention = PanelNotice(tr("이 Mac에만 저장  ·  상세 7일  ·  일별 요약 90일"),
                                        summary: tr("이 Mac에만 저장 · 상세 7일 · 일별 요약 90일"))
 

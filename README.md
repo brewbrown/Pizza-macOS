@@ -60,6 +60,22 @@ Scripts/build-menu.sh --shortcuts
 
 Without overrides the build directories are `.build/0.9.38/native` and `.build/0.9.38/shortcuts`. The build stops if the destination already contains `Pizza.app`. Point `PIZZA_APP_DIR` to an empty directory for another build.
 
+### Build the native helper packages locally
+
+After `Scripts/build-menu.sh --native`, run this from the same checkout’s root as a regular user. Pass the directory containing the freshly built native `Pizza.app`. If you set `PIZZA_APP_DIR`, replace the default directory below with that path. The Shortcuts build is incompatible.
+
+```sh
+Scripts/package-control.sh .build/0.9.38/native
+```
+
+The script creates three unsigned packages beside the app. It does not install or upload them.
+
+- `PizzaControl.pkg` installs the helper for this build.
+- `RemovePizzaControl.pkg` removes the helper.
+- `PizzaUpdate.pkg` approves a handoff to a higher build using the same helper protocol (48). Never use it to migrate from 0.9.36.
+
+**Keep these packages local.** Leave them unopened while a trial is active or pending, or recovery is incomplete.
+
 ## Developer tool and offline example
 
 `pizza-probe` never changes the charge limit. This example reads a single simulated sample, so the result is `inconclusive`. It needs no battery or Shortcuts access.

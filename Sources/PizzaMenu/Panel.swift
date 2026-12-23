@@ -229,8 +229,8 @@ struct Panel: View {
             body = tr("한도는 유지됩니다. 이 기록으로 자동 복원할 수 없게 됩니다.")
             action = tr("기록 해제")
         case .erase:
-            title = tr("배터리 사용 기록을 모두 삭제할까요?")
-            body = tr("이 Mac의 상세 기록과 일별 요약을 지우고 수집을 중지합니다. 복구 기록과 내보낸 파일은 유지합니다.")
+            title = tr("배터리 기록을 삭제할까요?")
+            body = tr("이 Mac의 상세 기록과 일별 요약을 삭제하고 배터리 기록을 끕니다. 진단 로그는 계속 저장되며 기존 로그와 복구 기록, 내보낸 파일은 유지됩니다.")
             action = tr("기록 삭제")
         }
         let onConfirm = { m.perform(type) }

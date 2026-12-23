@@ -38,6 +38,15 @@ final class PanelNoticeTests: XCTestCase {
         XCTAssertLessThan(width(retention.summary), 314)
     }
 
+    func testHistorySeparatesDiagnosticsAtMinimumWidth() {
+        let notice = PanelNotice.diagnostics
+        let korean = PizzaLanguage.current == .korean
+        XCTAssertTrue(notice.summary.contains(korean ? "진단 로그" : "Diagnostic logs"))
+        XCTAssertTrue(notice.summary.contains(korean ? "자동으로 삭제되지 않습니다" : "never expire automatically"))
+        XCTAssertTrue(notice.detail.contains(korean ? "온도" : "temperature"))
+        XCTAssertLessThan(width(notice.summary), 696 - 32 - 12)
+    }
+
     func testUnconfirmedFlowKeepsMeaning() {
         let title = "Current detected · Charging unconfirmed"
         let notice = PanelNotice.flow(title, unconfirmed: true)
